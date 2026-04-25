@@ -1,15 +1,31 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>com.github.jansorg.pluginsendsignal</id>
-    <name>plugin-send-signal</name>
-    <vendor>jansorg</vendor>
+    <id>dev.j-a.send-signal</id>
+    <name>Send Signal</name>
+    <version>1.0.0-SNAPSHOT</version>
+
+    <vendor email="mail@ja-dev.eu" url="https://www.j-a.dev">joachim_ansorg</vendor>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.clion</depends>
+    <depends>com.intellij.nativeDebug</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <resource-bundle>messages.SendSignalBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.jansorg.pluginsendsignal.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.jansorg.pluginsendsignal.startup.MyProjectActivity" />
+        <postStartupActivity implementation="dev.j_a.send_signal.InitializeSignalServiceActivity"/>
+    </extensions>
+
+    <actions>
+        <group id="sendProcessSignal"
+               popup="true"
+               class="dev.j_a.send_signal.SendProcessSignalsGroup">
+            <add-to-group group-id="RunTab.TopToolbar" anchor="after" relative-to-action="Stop"/>
+            <add-to-group group-id="XDebugger.ToolWindow.TopToolbar3" anchor="after" relative-to-action="Stop"/>
+        </group>
+    </actions>
+
+    <extensions defaultExtensionNs="cidr.debugger">
+        <debugProcessConfigurator implementation="dev.j_a.send_signal.clion.ClionProcessConfigurator"/>
     </extensions>
 </idea-plugin>

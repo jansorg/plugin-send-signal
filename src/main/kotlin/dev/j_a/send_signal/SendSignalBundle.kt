@@ -1,13 +1,13 @@
-package com.github.jansorg.pluginsendsignal
+package dev.j_a.send_signal
 
 import com.intellij.DynamicBundle
 import org.jetbrains.annotations.NonNls
 import org.jetbrains.annotations.PropertyKey
 
 @NonNls
-private const val BUNDLE = "messages.MyBundle"
+private const val BUNDLE = "messages.SendSignalBundle"
 
-object MyBundle : DynamicBundle(BUNDLE) {
+object SendSignalBundle : DynamicBundle(BUNDLE) {
 
     @JvmStatic
     fun message(@PropertyKey(resourceBundle = BUNDLE) key: String, vararg params: Any) =
